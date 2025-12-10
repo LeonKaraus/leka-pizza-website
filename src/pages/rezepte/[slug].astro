@@ -1,0 +1,241 @@
+---
+/**
+ * Recipe Detail Page (Dynamic Route)
+ * Displays full recipe with ingredients, instructions, and ratings
+ */
+
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RatingWidget from '../../components/RatingWidget.astro';
+
+// Generate static paths for all recipes
+export async function getStaticPaths() {
+  const recipes = await getCollection('recipes');
+  return recipes.map((recipe) => ({
+    params: { slug: recipe.slug },
+    props: { recipe },
+  }));
+}
+
+interface Props {
+  recipe: CollectionEntry<'recipes'>;
+}
+
+const { recipe } = Astro.props;
+const { Content } = await recipe.render();
+const {
+  title,
+  description,
+  image,
+  imageAlt,
+  prepTime,
+  cookTime,
+  difficulty,
+  servings,
+  ingredients,
+  tags,
+  publishedAt
+} = recipe.data;
+
+// Calculate total time
+const totalTime = prepTime + cookTime;
+
+// Difficulty labels
+const difficultyLabels = {
+  easy: 'Einfach',
+  medium: 'Mittel',
+  hard: 'Schwer',
+};
+
+// Format date
+const formattedDate = new Intl.DateTimeFormat('de-DE', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+}).format(publishedAt);
+---
+
+<BaseLayout
+  title={`${title} - Leka Pizza`}
+  description={description}
+  image={image.src}
+>
+  <article class="recipe-page">
+    <!-- Hero Section -->
+    <div class="recipe-hero">
+      <div class="container">
+        <div class="recipe-hero-content">
+          <div class="recipe-breadcrumb">
+            <a href="/">Home</a>
+            <span>/</span>
+            <a href="/rezepte">Rezepte</a>
+            <span>/</span>
+            <span>{title}</span>
+          </div>
+
+          <h1 class="recipe-title">{title}</h1>
+          <p class="recipe-description">{description}</p>
+
+          <!-- Meta Info -->
+          <div class="recipe-meta">
+            <div class="meta-item">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <div>
+                <span class="meta-label">Gesamt</span>
+                <span class="meta-value">{totalTime} Min</span>
+              </div>
+            </div>
+
+            <div class="meta-item">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <div>
+                <span class="meta-label">Portionen</span>
+                <span class="meta-value">{servings}</span>
+              </div>
+            </div>
+
+            <div class="meta-item">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              </svg>
+              <div>
+                <span class="meta-label">Schwierigkeit</span>
+                <span class="meta-value">{difficultyLabels[difficulty]}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tags -->
+          {tags && tags.length > 0 && (
+            <div class="recipe-tags">
+              {tags.map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="recipe-content">
+      <div class="container">
+        <div class="recipe-layout">
+          <!-- Sidebar -->
+          <aside class="recipe-sidebar">
+            <!-- Recipe Image -->
+            <div class="recipe-image-container">
+              <Image
+                src={image}
+                alt={imageAlt}
+                width={800}
+                height={600}
+                class="recipe-image"
+              />
+            </div>
+
+            <!-- Ingredients -->
+            <div class="ingredients-card">
+              <h2 class="card-title">Zutaten</h2>
+              <ul class="ingredients-list">
+                {ingredients.map((ingredient) => (
+                  <li class="ingredient-item">
+                    <span class="ingredient-amount">{ingredient.amount}</span>
+                    <span class="ingredient-name">{ingredient.item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Time Breakdown -->
+            <div class="time-card">
+              <h3 class="card-title">Zeitaufwand</h3>
+              <div class="time-breakdown">
+                <div class="time-item">
+                  <span class="time-label">Vorbereitung</span>
+                  <span class="time-value">{prepTime} Min</span>
+                </div>
+                <div class="time-item">
+                  <span class="time-label">Koch-/Backzeit</span>
+                  <span class="time-value">{cookTime} Min</span>
+                </div>
+                <div class="time-item total">
+                  <span class="time-label">Gesamt</span>
+                  <span class="time-value">{totalTime} Min</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Instructions -->
+          <main class="recipe-main">
+            <div class="recipe-instructions">
+              <Content />
+            </div>
+
+            <!-- Rating Widget -->
+            <RatingWidget recipeSlug={recipe.slug} disabled={true} />
+
+            <!-- Comments Placeholder -->
+            <div class="comments-placeholder">
+              <h3>Kommentare</h3>
+              <div class="placeholder-content">
+                <p>
+                  <strong>Kommentare kommen bald!</strong><br />
+                  In Phase 3 wird hier eine Kommentarfunktion mit Google OAuth integriert.
+                </p>
+              </div>
+            </div>
+
+            <!-- Recipe Footer -->
+            <footer class="recipe-footer">
+              <p class="recipe-date">
+                Veröffentlicht am {formattedDate}
+              </p>
+              <a href="/rezepte" class="btn btn--secondary">
+                ← Zurück zu allen Rezepten
+              </a>
+            </footer>
+          </main>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+
+<!-- Stylle hier deine Seite! -->

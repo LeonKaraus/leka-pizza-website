@@ -1,0 +1,55 @@
+/**
+ * Recipes Overview Page Styles
+ */
+
+.recipes-page {
+  // Page Container...
+}
+
+.page-header {
+  // Header...
+}
+
+.page-title {
+  // Titel...
+}
+
+.page-description {
+  // Beschreibung...
+}
+
+.filter-section {
+  // Filter Section...
+}
+
+.filter-header {
+  // Filter Header...
+}
+
+.filter-title {
+  // Filter Titel...
+}
+
+.filter-tags {
+  // Tags Container...
+}
+
+.filter-tag {
+  // Einzelner Filter Tag...
+
+  &.active {
+    // Aktiver Tag...
+  }
+}
+
+.recipes-section {
+  // Rezepte Section...
+}
+
+.recipes-grid {
+  // Grid Layout...
+}
+
+.empty-state {
+  // Wenn keine Rezepte...
+}

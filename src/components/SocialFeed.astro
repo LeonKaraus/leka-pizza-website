@@ -1,0 +1,39 @@
+---
+/**
+ * SocialFeed Component
+ * Grid layout for social media embeds (Instagram & TikTok)
+ *
+ * Usage:
+ * <SocialFeed>
+ *   <InstagramEmbed postUrl="..." />
+ *   <TikTokEmbed videoUrl="..." />
+ * </SocialFeed>
+ */
+
+interface Props {
+  title?: string;
+  columns?: 1 | 2 | 3;
+}
+
+const { title = "Follow Me", columns = 2 } = Astro.props;
+---
+
+<section class="social-feed">
+  {title && (
+    <div class="social-feed-header">
+      <h2 class="social-feed-title">{title}</h2>
+      <p class="social-feed-subtitle">
+        Folge mir auf Social Media für mehr Pizza-Inspiration und Behind-the-Scenes
+      </p>
+    </div>
+  )}
+
+  <div class="social-feed-grid" data-columns={columns}>
+    <slot />
+  </div>
+</section>
+
+
+<style lang="scss">
+  @import '../styles/components/SocialFeed.scss';
+</style>

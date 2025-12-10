@@ -1,0 +1,95 @@
+---
+/**
+ * RecipeCard Component
+ * Displays a recipe preview card in grid layouts
+ * Used on: Homepage, Recipe overview page
+ */
+
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  recipe: CollectionEntry<'recipes'>;
+}
+
+const { recipe } = Astro.props;
+const { title, description, image, imageAlt, prepTime, cookTime, difficulty, tags } = recipe.data;
+
+// Calculate total time
+const totalTime = prepTime + cookTime;
+
+// Difficulty labels in German
+const difficultyLabels = {
+  easy: 'Einfach',
+  medium: 'Mittel',
+  hard: 'Schwer',
+};
+---
+
+<article class="recipe-card">
+  <a href={`/rezepte/${recipe.slug}`} class="recipe-card-link">
+    <div class="recipe-card-image">
+      <Image
+        src={image}
+        alt={imageAlt}
+        width={400}
+        height={300}
+        loading="lazy"
+      />
+      <span class="recipe-card-badge">
+        {difficultyLabels[difficulty]}
+      </span>
+    </div>
+
+    <div class="recipe-card-content">
+      <h3 class="recipe-card-title">{title}</h3>
+      <p class="recipe-card-description">{description}</p>
+
+      <div class="recipe-card-meta">
+        <div class="meta-item">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>{totalTime} Min</span>
+        </div>
+
+        <div class="meta-item">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>{recipe.data.servings} Portionen</span>
+        </div>
+      </div>
+
+      {tags && tags.length > 0 && (
+        <div class="recipe-card-tags">
+          {tags.slice(0, 3).map((tag) => (
+            <span class="tag">{tag}</span>
+          ))}
+        </div>
+      )}
+    </div>
+  </a>
+</article>
+
+<style lang="scss">
+  @import '../styles/components/RecipeCard.scss';
+</style>

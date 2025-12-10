@@ -1,0 +1,25 @@
+/**
+ * Global Styles - Minimal Reset
+ * Stylle hier dein eigenes Design!
+ */
+
+/* Basic Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Deine Custom Styles hier... */

@@ -1,0 +1,35 @@
+/**
+ * SocialFeed Component Styles
+ */
+
+.social-feed {
+  // Feed Container...
+}
+
+.social-feed-header {
+  // Header Section...
+}
+
+.social-feed-title {
+  // Titel...
+}
+
+.social-feed-subtitle {
+  // Untertitel...
+}
+
+.social-feed-grid {
+  // Grid für Embeds...
+
+  &[data-columns="1"] {
+    // 1 Spalte...
+  }
+
+  &[data-columns="2"] {
+    // 2 Spalten...
+  }
+
+  &[data-columns="3"] {
+    // 3 Spalten...
+  }
+}

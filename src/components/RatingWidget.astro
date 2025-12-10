@@ -1,0 +1,127 @@
+---
+/**
+ * RatingWidget Component (PLACEHOLDER)
+ *
+ * This is a placeholder component for future Supabase integration.
+ *
+ * PHASE 2 IMPLEMENTATION:
+ * - Connect to Supabase database
+ * - Store ratings with recipe_id, user_id (anonymous), rating value
+ * - Calculate average rating
+ * - Display star rating UI
+ * - Allow users to submit ratings
+ *
+ * Database Schema (for Phase 2):
+ * CREATE TABLE recipe_ratings (
+ *   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+ *   recipe_slug TEXT NOT NULL,
+ *   rating INTEGER CHECK (rating >= 1 AND rating <= 5),
+ *   user_session TEXT,
+ *   created_at TIMESTAMP DEFAULT NOW()
+ * );
+ *
+ * Usage (Phase 2):
+ * <RatingWidget recipeSlug="pizza-margherita" />
+ */
+
+interface Props {
+  recipeSlug: string;
+  disabled?: boolean;
+}
+
+const { recipeSlug, disabled = true } = Astro.props;
+
+// Placeholder data - will be replaced with real data from Supabase
+const placeholderRating = 4.5;
+const placeholderCount = 127;
+---
+
+<div class="rating-widget" data-recipe={recipeSlug} data-disabled={disabled}>
+  <div class="rating-header">
+    <h3 class="rating-title">Bewertung</h3>
+    {disabled && (
+      <span class="rating-status">Coming Soon</span>
+    )}
+  </div>
+
+  <div class="rating-display">
+    <div class="stars" aria-label={`Rating: ${placeholderRating} out of 5 stars`}>
+      {[1, 2, 3, 4, 5].map((star) => (
+        <svg
+          class:list={["star", { filled: star <= Math.floor(placeholderRating), half: star === Math.ceil(placeholderRating) && placeholderRating % 1 !== 0 }]}
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill={star <= placeholderRating ? "currentColor" : "none"}
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+      ))}
+    </div>
+
+    <div class="rating-info">
+      <span class="rating-value">{placeholderRating.toFixed(1)}</span>
+      <span class="rating-count">({placeholderCount} Bewertungen)</span>
+    </div>
+  </div>
+
+  {disabled && (
+    <div class="rating-placeholder">
+      <p class="placeholder-text">
+        <strong>Ratings kommen bald!</strong><br />
+        In Phase 2 wird hier ein interaktives Rating-System mit Supabase integriert.
+      </p>
+    </div>
+  )}
+
+  {!disabled && (
+    <div class="rating-submit">
+      <p class="submit-prompt">Wie gefällt dir dieses Rezept?</p>
+      <div class="rating-input">
+        {[1, 2, 3, 4, 5].map((star) => (
+          <button
+            type="button"
+            class="star-button"
+            data-rating={star}
+            aria-label={`Rate ${star} stars`}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="32"
+              height="32"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+          </button>
+        ))}
+      </div>
+    </div>
+  )}
+</div>
+
+<!-- Placeholder for future client-side script -->
+<!--
+<script>
+  // PHASE 2: Add Supabase client-side logic here
+  // - Initialize Supabase client
+  // - Fetch current rating for recipe
+  // - Handle rating submission
+  // - Update UI with new average
+</script>
+-->
+
+
+<style lang="scss">
+  @import '../styles/components/RatingWidget.scss';
+</style>

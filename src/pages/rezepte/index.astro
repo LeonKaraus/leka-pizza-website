@@ -1,0 +1,87 @@
+---
+/**
+ * Recipes Overview Page
+ * Grid display of all recipes with filtering options
+ */
+
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RecipeCard from '../../components/RecipeCard.astro';
+
+// Get all recipes sorted by date
+const allRecipes = await getCollection('recipes');
+const sortedRecipes = allRecipes.sort(
+  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime()
+);
+
+// Get unique tags for filtering
+const allTags = [...new Set(allRecipes.flatMap((recipe) => recipe.data.tags))];
+---
+
+<BaseLayout
+  title="Alle Rezepte - Leka Pizza"
+  description="Entdecke alle authentischen Pizza-Rezepte, von klassischen Variationen bis zu modernen Kreationen. Schritt-für-Schritt Anleitungen für perfekte Pizza."
+>
+  <div class="recipes-page">
+    <div class="container">
+      <!-- Page Header -->
+      <header class="page-header">
+        <h1 class="page-title">Alle Rezepte</h1>
+        <p class="page-description">
+          {sortedRecipes.length} authentische Pizza-Rezepte für jede Gelegenheit
+        </p>
+      </header>
+
+      <!-- Filter Section (Placeholder for future JS functionality) -->
+      <section class="filter-section">
+        <div class="filter-header">
+          <h2 class="filter-title">Kategorien</h2>
+        </div>
+        <div class="filter-tags">
+          <button class="filter-tag active" data-tag="all">
+            Alle ({sortedRecipes.length})
+          </button>
+          {allTags.map((tag) => {
+            const count = allRecipes.filter((recipe) =>
+              recipe.data.tags.includes(tag)
+            ).length;
+            return (
+              <button class="filter-tag" data-tag={tag}>
+                {tag} ({count})
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- Recipes Grid -->
+      <section class="recipes-section">
+        <div class="recipes-grid">
+          {sortedRecipes.map((recipe) => (
+            <RecipeCard recipe={recipe} />
+          ))}
+        </div>
+
+        {sortedRecipes.length === 0 && (
+          <div class="empty-state">
+            <h3>Keine Rezepte gefunden</h3>
+            <p>Es sind noch keine Rezepte vorhanden.</p>
+          </div>
+        )}
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<!-- Placeholder for future client-side filtering -->
+<!--
+<script>
+  // Phase 2: Add client-side filtering logic
+  // - Listen to filter button clicks
+  // - Filter recipes by tag
+  // - Update grid display
+</script>
+-->
+
+
+<!-- Stylle hier deine Seite! -->

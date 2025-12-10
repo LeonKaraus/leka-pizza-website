@@ -1,0 +1,134 @@
+---
+/**
+ * BaseLayout Component
+ * Main layout wrapper for all pages
+ * Includes: HTML structure, meta tags, header, footer, and global styles
+ */
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  canonicalURL?: string;
+}
+
+const {
+  title,
+  description = "Authentische Pizza-Rezepte, Food-Inspiration und kulinarische Abenteuer. Entdecke traditionelle italienische Küche und moderne Pizza-Kreationen.",
+  image = "/images/placeholder.svg",
+  canonicalURL = new URL(Astro.url.pathname, Astro.site).toString(),
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={new URL(image, Astro.site)} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <nav class="nav-container">
+        <a href="/" class="logo">
+          <span class="logo-text">Leka Pizza</span>
+        </a>
+
+        <ul class="nav-menu">
+          <li>
+            <a href="/" class={currentPath === '/' ? 'active' : ''}>
+              Home
+            </a>
+          </li>
+          <li>
+            <a href="/rezepte" class={currentPath.startsWith('/rezepte') ? 'active' : ''}>
+              Rezepte
+            </a>
+          </li>
+          <li>
+            <a href="/about" class={currentPath === '/about' ? 'active' : ''}>
+              About
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Leka Pizza</h3>
+          <p>Authentische italienische Pizza-Rezepte und kulinarische Inspiration.</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/rezepte">Rezepte</a></li>
+            <li><a href="/about">About</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Social Media</h4>
+          <ul class="social-links">
+            <li><a href="#" aria-label="Instagram">Instagram</a></li>
+            <li><a href="#" aria-label="TikTok">TikTok</a></li>
+            <li><a href="#" aria-label="YouTube">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; {new Date().getFullYear()} Leka Pizza. Alle Rechte vorbehalten.</p>
+      </div>
+    </footer>
+
+    <style lang="scss" is:global>
+      @import '../styles/global.scss';
+    </style>
+  </body>
+</html>

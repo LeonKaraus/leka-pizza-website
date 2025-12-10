@@ -1,0 +1,91 @@
+/**
+ * BaseLayout Styles
+ * Header, Navigation, Footer
+ */
+
+// Main Content
+.main-content {
+  // Main Container...
+}
+
+// Header
+.site-header {
+  // Header...
+}
+
+.nav-container {
+  // Navigation Container...
+}
+
+.logo {
+  // Logo...
+}
+
+.logo-text {
+  // Logo Text...
+}
+
+.nav-menu {
+  // Navigation Menu...
+
+  li {
+    // List Item...
+  }
+
+  a {
+    // Link...
+
+    &.active {
+      // Aktiver Link...
+    }
+
+    &:hover {
+      // Hover State...
+    }
+  }
+}
+
+// Footer
+.site-footer {
+  // Footer...
+}
+
+.footer-content {
+  // Footer Content...
+}
+
+.footer-section {
+  // Footer Section...
+
+  h3, h4 {
+    // Überschriften...
+  }
+
+  p {
+    // Text...
+  }
+
+  ul {
+    // Listen...
+
+    li {
+      // List Items...
+    }
+
+    a {
+      // Links...
+    }
+  }
+}
+
+.social-links {
+  // Social Links...
+}
+
+.footer-bottom {
+  // Footer Bottom...
+
+  p {
+    // Copyright Text...
+  }
+}
